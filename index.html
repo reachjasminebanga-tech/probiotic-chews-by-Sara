@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sara's Daily Probiotic Chews</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue-950: #05112b;
+      --blue-900: #0a1f4e;
+      --blue-800: #0f2d72;
+      --blue-700: #1440a0;
+      --blue-600: #1a52c8;
+      --blue-500: #2563eb;
+      --blue-400: #3b82f6;
+      --blue-300: #93c5fd;
+      --blue-100: #dbeafe;
+      --blue-50:  #eff6ff;
+      --white: #ffffff;
+      --off-white: #f8faff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--white);
+      color: var(--blue-950);
+      overflow-x: hidden;
+    }
+
+    /* ── INNER WRAPPER ── */
+    .inner {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ─────────────────────────────────────────
+       KEYFRAMES
+    ───────────────────────────────────────── */
+    @keyframes fadeSlideUp   { from { opacity:0; transform:translateY(28px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes fadeSlideLeft { from { opacity:0; transform:translateX(-24px);} to { opacity:1; transform:translateX(0); } }
+    @keyframes fadeSlideRight{ from { opacity:0; transform:translateX(24px); } to { opacity:1; transform:translateX(0); } }
+    @keyframes popIn  { 0%{opacity:0;transform:scale(0.6);}70%{transform:scale(1.08);}100%{opacity:1;transform:scale(1);} }
+    @keyframes float  { 0%,100%{transform:translateY(0)rotate(0);}33%{transform:translateY(-14px)rotate(2deg);}66%{transform:translateY(-7px)rotate(-2deg);} }
+    @keyframes floatSlow { 0%,100%{transform:translateY(0);}50%{transform:translateY(-20px);} }
+    @keyframes pulse-ring { 0%{transform:scale(.9);box-shadow:0 0 0 0 rgba(37,99,235,.5);}70%{transform:scale(1);box-shadow:0 0 0 12px rgba(37,99,235,0);}100%{transform:scale(.9);box-shadow:0 0 0 0 rgba(37,99,235,0);} }
+    @keyframes shimmer { 0%{background-position:-200% center;}100%{background-position:200% center;} }
+    @keyframes gradientShift { 0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;} }
+    @keyframes particleFloat { 0%{transform:translateY(0)scale(1);opacity:.6;}50%{transform:translateY(-30px)translateX(10px)scale(1.1);opacity:.9;}100%{transform:translateY(-60px)translateX(-5px)scale(.8);opacity:0;} }
+    @keyframes wiggle { 0%,100%{transform:rotate(0);}25%{transform:rotate(-12deg);}75%{transform:rotate(12deg);} }
+    @keyframes checkPop { 0%{transform:scale(0)rotate(-30deg);opacity:0;}60%{transform:scale(1.3)rotate(5deg);}100%{transform:scale(1)rotate(0);opacity:1;} }
+    @keyframes navSlideDown { from{transform:translateY(-100%);opacity:0;}to{transform:translateY(0);opacity:1;} }
+    @keyframes dotBounce { 0%,100%{transform:scale(1);}50%{transform:scale(1.15);} }
+    @keyframes rippleAnim { from{transform:scale(0);opacity:1;}to{transform:scale(2.5);opacity:0;} }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal       { opacity:0; transform:translateY(24px);  transition:opacity .6s ease,transform .6s ease; }
+    .reveal-left  { opacity:0; transform:translateX(-24px); transition:opacity .6s ease,transform .6s ease; }
+    .reveal-right { opacity:0; transform:translateX(24px);  transition:opacity .6s ease,transform .6s ease; }
+    .reveal-pop   { opacity:0; transform:scale(.85);        transition:opacity .5s ease,transform .5s cubic-bezier(.34,1.56,.64,1); }
+    .reveal.visible,.reveal-left.visible,.reveal-right.visible,.reveal-pop.visible { opacity:1; transform:none; }
+    .delay-1{transition-delay:.08s;} .delay-2{transition-delay:.16s;} .delay-3{transition-delay:.24s;}
+    .delay-4{transition-delay:.32s;} .delay-5{transition-delay:.40s;} .delay-6{transition-delay:.48s;}
+
+    /* ═══════════════════════════════════
+       NAV
+    ═══════════════════════════════════ */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255,255,255,.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--blue-100);
+      animation: navSlideDown .5s ease both;
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 24px;
+      max-width: 1280px; margin: 0 auto;
+    }
+    .nav-logo { font-size:15px; font-weight:800; color:var(--blue-800); letter-spacing:-.3px; }
+    .nav-logo span { color:var(--blue-500); }
+    .nav-links { display:none; gap:32px; }
+    .nav-links a { font-size:14px; font-weight:500; color:#64748b; text-decoration:none; transition:color .2s; }
+    .nav-links a:hover { color:var(--blue-600); }
+    .nav-cta {
+      background:var(--blue-600); color:var(--white); border:none; border-radius:20px;
+      padding:8px 16px; font-size:12px; font-weight:600; cursor:pointer;
+      transition:transform .15s,box-shadow .15s,background .2s;
+    }
+    .nav-cta:hover { transform:scale(1.05); box-shadow:0 4px 14px rgba(26,82,200,.4); background:var(--blue-700); }
+    .nav-cta:active { transform:scale(.97); }
+
+    /* ═══════════════════════════════════
+       HERO
+    ═══════════════════════════════════ */
+    .hero {
+      background:linear-gradient(160deg,var(--blue-950) 0%,var(--blue-800) 60%,var(--blue-600) 100%);
+      background-size:300% 300%;
+      animation:gradientShift 8s ease infinite;
+      padding:52px 24px 60px;
+      position:relative; overflow:hidden;
+    }
+    .hero-blob { position:absolute; border-radius:50%; pointer-events:none; }
+    .hero-blob-1 { width:300px;height:300px; background:radial-gradient(circle,rgba(59,130,246,.15),transparent 70%); top:-100px;right:-100px; animation:floatSlow 6s ease-in-out infinite; }
+    .hero-blob-2 { width:200px;height:200px; background:radial-gradient(circle,rgba(147,197,253,.1),transparent 70%); bottom:-60px;left:-60px; animation:floatSlow 8s ease-in-out infinite; }
+    .particle { position:absolute; border-radius:50%; background:rgba(147,197,253,.4); pointer-events:none; }
+    .p1{width:6px;height:6px;top:20%;left:15%;animation:particleFloat 4s ease-in-out infinite;}
+    .p2{width:4px;height:4px;top:40%;left:80%;animation:particleFloat 5s ease-in-out 1s infinite;}
+    .p3{width:8px;height:8px;top:65%;left:30%;animation:particleFloat 3.5s ease-in-out .5s infinite;}
+    .p4{width:5px;height:5px;top:15%;left:60%;animation:particleFloat 6s ease-in-out 2s infinite;}
+    .p5{width:3px;height:3px;top:75%;left:70%;animation:particleFloat 4.5s ease-in-out 1.5s infinite;}
+    .hero-content { position:relative; z-index:1; }
+    .hero-eyebrow {
+      display:inline-block; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.2);
+      color:var(--blue-300); font-size:11px; font-weight:600; letter-spacing:1.2px; text-transform:uppercase;
+      padding:6px 12px; border-radius:20px; margin-bottom:20px;
+      animation:fadeSlideUp .6s ease .2s both;
+    }
+    .hero h1 {
+      font-size:36px; font-weight:900; line-height:1.08; color:var(--white); letter-spacing:-1.5px;
+      margin-bottom:16px; animation:fadeSlideUp .6s ease .35s both;
+    }
+    .hero h1 em { font-style:normal; color:var(--blue-300); display:inline-block; animation:float 3.5s ease-in-out 1s infinite; }
+    .hero-sub {
+      font-size:15px; color:rgba(255,255,255,.7); line-height:1.6; margin-bottom:32px;
+      animation:fadeSlideUp .6s ease .5s both;
+    }
+    .hero-buttons { display:flex; gap:12px; flex-wrap:wrap; animation:fadeSlideUp .6s ease .65s both; }
+    .btn-primary {
+      background:var(--white); color:var(--blue-800); border:none; border-radius:28px;
+      padding:14px 24px; font-size:14px; font-weight:700; cursor:pointer;
+      transition:transform .15s,box-shadow .2s; position:relative; overflow:hidden;
+    }
+    .btn-primary::after {
+      content:''; position:absolute; inset:0;
+      background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,.6) 50%,transparent 100%);
+      background-size:200% auto; animation:shimmer 2.5s linear infinite;
+    }
+    .btn-primary:hover { transform:scale(1.04) translateY(-1px); box-shadow:0 6px 20px rgba(0,0,0,.2); }
+    .btn-secondary {
+      background:transparent; color:var(--white); border:1.5px solid rgba(255,255,255,.35);
+      border-radius:28px; padding:14px 20px; font-size:14px; font-weight:500; cursor:pointer;
+      transition:transform .15s,border-color .2s,background .2s;
+    }
+    .btn-secondary:hover { border-color:rgba(255,255,255,.7); background:rgba(255,255,255,.08); transform:scale(1.03); }
+
+    /* hero visual — hidden on mobile */
+    .hero-visual { display:none; }
+
+    /* ═══════════════════════════════════
+       STATS BAR
+    ═══════════════════════════════════ */
+    .stats-bar {
+      background:linear-gradient(135deg,var(--blue-700),var(--blue-500));
+      padding:36px 24px; display:grid; grid-template-columns:1fr 1fr;
+      gap:0; position:relative; overflow:hidden;
+    }
+    .stats-bar::before {
+      content:''; position:absolute; inset:0;
+      background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,.05) 50%,transparent 100%);
+      background-size:200% auto; animation:shimmer 3s linear infinite;
+    }
+    .stat-item { text-align:center; position:relative; z-index:1; padding:0 12px; }
+    .stat-item + .stat-item { border-left:1px solid rgba(255,255,255,.15); }
+    .stat-number { font-size:44px; font-weight:900; color:var(--white); letter-spacing:-2px; line-height:1; }
+    .stat-number span { font-size:22px; }
+    .stat-label { font-size:12px; color:rgba(255,255,255,.7); margin-top:6px; font-weight:500; line-height:1.4; }
+
+    /* ═══════════════════════════════════
+       SECTION SHARED
+    ═══════════════════════════════════ */
+    section { padding:52px 24px; }
+    .section-label { font-size:11px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--blue-500); margin-bottom:10px; }
+    .section-title { font-size:28px; font-weight:900; line-height:1.1; letter-spacing:-1px; color:var(--blue-950); margin-bottom:12px; }
+    .section-title em { font-style:normal; color:var(--blue-600); }
+    .section-body { font-size:15px; line-height:1.65; color:#4a5568; }
+
+    /* ═══════════════════════════════════
+       COMPARISON
+    ═══════════════════════════════════ */
+    .compare-section { background:var(--blue-950); padding:52px 24px; }
+    .compare-section .section-label { color:var(--blue-300); }
+    .compare-section .section-title { color:var(--white); }
+    .compare-section .section-title em { color:var(--blue-300); }
+    .compare-layout { display:flex; flex-direction:column; gap:32px; }
+    .compare-cards {
+      display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:28px;
+    }
+    .compare-card { border-radius:16px; padding:20px 16px; position:relative; transition:transform .3s; }
+    .compare-card:hover { transform:translateY(-4px); }
+    .compare-card.other { background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1); }
+    .compare-card.ours {
+      background:linear-gradient(145deg,var(--blue-700),var(--blue-500));
+      border:1px solid rgba(255,255,255,.15); box-shadow:0 8px 32px rgba(37,99,235,.4);
+    }
+    .compare-tag { font-size:9px; font-weight:700; letter-spacing:1px; text-transform:uppercase; margin-bottom:14px; display:block; }
+    .compare-card.other .compare-tag { color:rgba(255,255,255,.4); }
+    .compare-card.ours .compare-tag  { color:rgba(255,255,255,.8); }
+    .probiotic-icon { width:64px;height:64px; margin:0 auto 14px; display:flex; align-items:center; justify-content:center; }
+    .probiotic-svg { width:100%;height:100%; }
+    .ours .probiotic-icon svg  { animation:pulse-ring 2.5s ease-in-out infinite; }
+    .other .probiotic-icon svg { animation:float 2s ease-in-out infinite; opacity:.7; }
+    .compare-card-title { font-size:12px; font-weight:700; line-height:1.3; margin-bottom:8px; text-align:center; }
+    .compare-card.other .compare-card-title { color:rgba(255,255,255,.5); }
+    .compare-card.ours  .compare-card-title { color:var(--white); }
+    .compare-card-desc { font-size:11px; line-height:1.5; text-align:center; }
+    .compare-card.other .compare-card-desc { color:rgba(255,255,255,.4); }
+    .compare-card.ours  .compare-card-desc { color:rgba(255,255,255,.85); }
+    .compare-body { margin-top:28px; font-size:14px; line-height:1.7; color:rgba(255,255,255,.65); }
+    .compare-body strong { color:var(--blue-300); }
+
+    /* ═══════════════════════════════════
+       JOURNEY
+    ═══════════════════════════════════ */
+    .journey-section { background:var(--off-white); }
+    .journey-steps { margin-top:32px; display:flex; flex-direction:column; }
+    .journey-step { display:flex; gap:16px; position:relative; }
+    .journey-step:not(:last-child)::after {
+      content:''; position:absolute; left:19px; top:44px; bottom:-8px; width:2px;
+      background:linear-gradient(to bottom,var(--blue-400),var(--blue-100));
+      transform-origin:top; transform:scaleY(0); transition:transform .8s ease;
+    }
+    .journey-step.line-visible::after { transform:scaleY(1); }
+    .step-dot {
+      flex-shrink:0; width:40px; height:40px; border-radius:50%; background:var(--blue-600);
+      display:flex; align-items:center; justify-content:center;
+      font-size:14px; font-weight:800; color:var(--white); position:relative; z-index:1;
+      box-shadow:0 4px 12px rgba(37,99,235,.3); transition:transform .3s,box-shadow .3s;
+    }
+    .journey-step.visible .step-dot { animation:dotBounce .6s cubic-bezier(.34,1.56,.64,1) both; }
+    .journey-step:hover .step-dot { transform:scale(1.15); box-shadow:0 6px 20px rgba(37,99,235,.5); }
+    .step-body { padding:8px 0 36px; }
+    .step-title { font-size:15px; font-weight:800; color:var(--blue-900); margin-bottom:6px; letter-spacing:-.3px; }
+    .step-desc  { font-size:13px; line-height:1.6; color:#64748b; }
+    .step-emoji { font-size:20px; display:inline-block; margin-right:6px; animation:wiggle 2s ease-in-out infinite; }
+
+    /* ═══════════════════════════════════
+       PROOF
+    ═══════════════════════════════════ */
+    .proof-section { background:var(--white); }
+    .proof-layout { display:flex; flex-direction:column; gap:28px; }
+    .proof-table {
+      border-radius:16px; overflow:hidden; border:1px solid var(--blue-100);
+      box-shadow:0 4px 24px rgba(37,99,235,.08);
+    }
+    .proof-table-header { display:grid; grid-template-columns:1fr 1fr; background:var(--blue-950); }
+    .proof-th { padding:14px 16px; font-size:12px; font-weight:700; color:var(--white); text-align:center; }
+    .proof-th:first-child { border-right:1px solid rgba(255,255,255,.1); }
+    .proof-th .pill {
+      display:inline-block; background:var(--blue-500); border-radius:8px;
+      padding:2px 8px; font-size:10px; margin-top:4px; animation:pulse-ring 2s ease-in-out infinite;
+    }
+    .proof-row { display:grid; grid-template-columns:1fr 1fr; border-top:1px solid var(--blue-50); }
+    .proof-cell { padding:16px; font-size:13px; line-height:1.5; text-align:center; }
+    .proof-cell:first-child { border-right:1px solid var(--blue-50); }
+    .proof-cell.win { background:var(--blue-50); color:var(--blue-800); font-weight:600; }
+    .proof-cell.lose { color:#94a3b8; }
+    .check { color:var(--blue-500); font-weight:800; font-size:20px; display:block; margin-bottom:4px; }
+    .check.animated { animation:checkPop .5s cubic-bezier(.34,1.56,.64,1) both; }
+    .cross { color:#cbd5e1; font-size:20px; display:block; margin-bottom:4px; }
+
+    /* ═══════════════════════════════════
+       BENEFITS
+    ═══════════════════════════════════ */
+    .benefits-section { background:var(--blue-900); }
+    .benefits-section .section-label { color:var(--blue-300); }
+    .benefits-section .section-title { color:var(--white); }
+    .benefits-section .section-title em { color:var(--blue-300); }
+    .benefits-intro { font-size:14px; color:rgba(255,255,255,.65); margin-top:8px; line-height:1.6; }
+    .benefits-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:28px; }
+    .benefit-card {
+      background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.1);
+      border-radius:14px; padding:18px 14px; display:flex; flex-direction:column; gap:10px;
+      cursor:default; transition:transform .25s,background .25s,border-color .25s;
+    }
+    .benefit-card:hover { transform:translateY(-4px) scale(1.02); background:rgba(255,255,255,.12); border-color:rgba(255,255,255,.2); }
+    .benefit-card:hover .benefit-icon { animation:wiggle .4s ease; }
+    .benefit-icon {
+      width:36px;height:36px; background:var(--blue-600); border-radius:10px;
+      display:flex; align-items:center; justify-content:center; font-size:18px;
+    }
+    .benefit-text { font-size:13px; font-weight:600; color:var(--white); line-height:1.4; }
+
+    /* ═══════════════════════════════════
+       EXPERT QUOTE
+    ═══════════════════════════════════ */
+    .expert-section { background:var(--off-white); }
+    .quote-card {
+      background:var(--white); border:1px solid var(--blue-100); border-radius:20px;
+      padding:28px 22px; margin-top:28px;
+      box-shadow:0 4px 24px rgba(37,99,235,.06);
+      transition:box-shadow .3s,transform .3s;
+    }
+    .quote-card:hover { box-shadow:0 8px 40px rgba(37,99,235,.12); transform:translateY(-2px); }
+    .quote-mark { font-size:72px; line-height:.8; font-weight:900; color:var(--blue-100); font-family:Georgia,serif; display:block; margin-bottom:12px; animation:float 4s ease-in-out infinite; }
+    .quote-text { font-size:14px; line-height:1.75; color:#374151; font-style:italic; margin-bottom:20px; }
+    .quote-attribution { display:flex; align-items:center; gap:12px; }
+    .quote-avatar {
+      width:44px;height:44px; border-radius:50%;
+      background:linear-gradient(135deg,var(--blue-700),var(--blue-400));
+      display:flex; align-items:center; justify-content:center;
+      font-size:18px; font-weight:800; color:var(--white); flex-shrink:0;
+      animation:pulse-ring 3s ease-in-out infinite;
+    }
+    .quote-name  { font-size:14px; font-weight:700; color:var(--blue-900); }
+    .quote-title { font-size:12px; color:#64748b; margin-top:2px; }
+
+    /* ═══════════════════════════════════
+       CTA
+    ═══════════════════════════════════ */
+    .cta-section {
+      background:var(--blue-950); padding:52px 24px 60px;
+      text-align:center; position:relative; overflow:hidden;
+    }
+    .cta-section::before {
+      content:''; position:absolute; width:300px;height:300px; border-radius:50%;
+      background:radial-gradient(circle,rgba(37,99,235,.2),transparent 70%);
+      top:-100px; left:50%; transform:translateX(-50%); animation:floatSlow 6s ease-in-out infinite;
+    }
+    .cta-section .section-label { color:var(--blue-300); }
+    .cta-title { font-size:30px; font-weight:900; color:var(--white); letter-spacing:-1px; line-height:1.1; margin-bottom:12px; position:relative; }
+    .cta-title em { font-style:normal; color:var(--blue-300); }
+    .cta-sub { font-size:14px; color:rgba(255,255,255,.6); line-height:1.6; margin-bottom:32px; position:relative; }
+    .cta-buttons { display:flex; flex-direction:column; gap:12px; position:relative; }
+    .cta-btn {
+      display:block; width:100%; background:var(--white); color:var(--blue-900); border:none;
+      border-radius:28px; padding:16px; font-size:16px; font-weight:800; cursor:pointer;
+      position:relative; overflow:hidden; transition:transform .15s,box-shadow .2s;
+      animation:pulse-ring 3s ease-in-out 2s infinite;
+    }
+    .cta-btn::after {
+      content:''; position:absolute; inset:0;
+      background:linear-gradient(90deg,transparent 0%,rgba(37,99,235,.1) 50%,transparent 100%);
+      background-size:200% auto; animation:shimmer 2s linear infinite;
+    }
+    .cta-btn:hover { transform:scale(1.02) translateY(-2px); box-shadow:0 8px 28px rgba(255,255,255,.3); }
+    .cta-guarantee { font-size:12px; color:rgba(255,255,255,.4); margin-top:16px; position:relative; }
+
+    /* ═══════════════════════════════════
+       FOOTER
+    ═══════════════════════════════════ */
+    footer { background:var(--blue-950); border-top:1px solid rgba(255,255,255,.06); padding:24px; text-align:center; }
+    .footer-inner { max-width:1280px; margin:0 auto; }
+    .footer-logo { font-size:14px; font-weight:800; color:rgba(255,255,255,.5); }
+    .footer-logo span { color:var(--blue-400); }
+    .footer-copy { font-size:11px; color:rgba(255,255,255,.25); margin-top:8px; line-height:1.5; }
+
+    .divider { height:1px; background:linear-gradient(to right,transparent,var(--blue-100),transparent); margin:0 24px; }
+
+
+    /* ╔═══════════════════════════════════╗
+       ║   DESKTOP  ≥ 1024px              ║
+       ╚═══════════════════════════════════╝ */
+    @media (min-width: 1024px) {
+
+      /* NAV */
+      .nav-inner { padding:18px 80px; }
+      .nav-logo { font-size:18px; }
+      .nav-links { display:flex; }
+      .nav-cta { padding:10px 24px; font-size:14px; border-radius:22px; }
+
+      /* HERO */
+      .hero { padding:0; min-height:100vh; display:flex; align-items:center; }
+      .hero-blob-1 { width:700px;height:700px; top:-200px;right:-200px; }
+      .hero-blob-2 { width:400px;height:400px; bottom:-100px;left:-100px; }
+      .p1{top:25%;left:8%;} .p2{top:60%;left:88%;} .p3{top:75%;left:20%;}
+      .p4{top:12%;left:55%;} .p5{top:80%;left:72%;}
+      .hero .inner { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:80px; padding:120px 80px; }
+      .hero-content { max-width:580px; }
+      .hero-eyebrow { font-size:12px; padding:8px 16px; margin-bottom:28px; }
+      .hero h1 { font-size:72px; letter-spacing:-3px; margin-bottom:24px; line-height:1.03; }
+      .hero-sub { font-size:18px; margin-bottom:40px; max-width:520px; }
+      .hero-buttons { gap:16px; }
+      .btn-primary  { padding:18px 36px; font-size:16px; border-radius:32px; }
+      .btn-secondary{ padding:18px 28px; font-size:16px; border-radius:32px; }
+
+      /* hero spore visual */
+      .hero-visual {
+        display:flex; align-items:center; justify-content:center;
+        position:relative; height:500px;
+      }
+      .spore-ring {
+        position:absolute; border-radius:50%; border-style:solid; border-color:rgba(255,255,255,.12);
+        animation:float 4s ease-in-out infinite;
+      }
+      .spore-ring:nth-child(1){width:460px;height:460px;border-width:1px;animation-delay:0s;}
+      .spore-ring:nth-child(2){width:360px;height:360px;border-width:1.5px;border-color:rgba(147,197,253,.2);animation-delay:.4s;}
+      .spore-ring:nth-child(3){width:260px;height:260px;border-width:2px;border-color:rgba(147,197,253,.3);animation-delay:.8s;}
+      .spore-ring:nth-child(4){width:160px;height:160px;border-width:2.5px;border-color:rgba(147,197,253,.5);animation-delay:1.2s;}
+      .spore-ring:nth-child(5){width:80px;height:80px;border-width:3px;border-color:rgba(255,255,255,.7);animation-delay:1.6s;}
+      .spore-core {
+        width:32px;height:32px;border-radius:50%;background:var(--white);
+        position:relative;z-index:1;
+        box-shadow:0 0 40px rgba(147,197,253,.6),0 0 80px rgba(37,99,235,.4);
+        animation:pulse-ring 2.5s ease-in-out infinite;
+      }
+      .spore-label {
+        position:absolute; font-size:12px; font-weight:600; color:var(--blue-300);
+        letter-spacing:.3px; white-space:nowrap;
+      }
+      .spore-label.top  { top:28px;  left:50%; transform:translateX(-50%); }
+      .spore-label.bottom { bottom:28px; left:50%; transform:translateX(-50%); }
+
+      /* STATS BAR */
+      .stats-bar { grid-template-columns:repeat(4,1fr); padding:44px 80px; }
+      .stat-number { font-size:56px; }
+      .stat-number span { font-size:28px; }
+      .stat-label { font-size:14px; }
+
+      /* SECTIONS generic */
+      section { padding:100px 80px; }
+      .section-label { font-size:12px; }
+      .section-title { font-size:48px; letter-spacing:-1.5px; margin-bottom:20px; }
+      .section-body  { font-size:17px; }
+
+      /* COMPARISON */
+      .compare-section { padding:100px 80px; }
+      .compare-layout {
+        flex-direction:row; align-items:flex-start; gap:80px;
+      }
+      .compare-left { flex:0 0 440px; }
+      .compare-right { flex:1; }
+      .compare-section .section-title { font-size:44px; }
+      .compare-cards { grid-template-columns:1fr 1fr; gap:20px; margin-top:0; }
+      .compare-card { padding:28px 22px; border-radius:20px; }
+      .compare-card-title  { font-size:15px; }
+      .compare-card-desc   { font-size:13px; }
+      .compare-tag         { font-size:10px; }
+      .probiotic-icon      { width:80px;height:80px; }
+      .compare-body        { font-size:16px; max-width:440px; }
+      /* feature pills on desktop */
+      .compare-pills { margin-top:32px; display:flex; flex-direction:column; gap:12px; }
+      .compare-pill {
+        display:flex; flex-direction:column; gap:4px;
+        background:rgba(255,255,255,.06); border:1px solid rgba(147,197,253,.2);
+        border-radius:12px; padding:14px 16px;
+      }
+      .compare-pill-title { font-size:14px; font-weight:700; color:var(--white); }
+      .compare-pill-sub   { font-size:12px; color:var(--blue-300); opacity:.8; }
+
+      /* JOURNEY — horizontal */
+      .journey-section { padding:100px 80px; }
+      .journey-steps {
+        flex-direction:row; gap:0; margin-top:60px;
+        align-items:flex-start;
+      }
+      .journey-step {
+        flex:1; flex-direction:column; gap:0;
+        padding-right:24px; position:relative;
+      }
+      /* horizontal connector */
+      .journey-step:not(:last-child)::after {
+        left:44px; top:19px; bottom:auto; width:calc(100% - 44px); height:2px;
+        background:linear-gradient(to right,var(--blue-400),var(--blue-100));
+      }
+      .step-dot { width:44px;height:44px; font-size:16px; margin-bottom:24px; }
+      .step-body { padding:0; }
+      .step-title { font-size:16px; margin-bottom:10px; }
+      .step-desc  { font-size:14px; }
+
+      /* PROOF */
+      .proof-layout { flex-direction:row; gap:80px; align-items:flex-start; }
+      .proof-left  { flex:0 0 400px; }
+      .proof-right { flex:1; }
+      .proof-section .section-title { font-size:44px; }
+      .proof-table { margin-top:0; }
+      .proof-method-note {
+        margin-top:32px; background:var(--blue-50); border:1px solid var(--blue-100);
+        border-radius:14px; padding:20px;
+      }
+      .proof-method-note p { font-size:13px; color:#4a5568; line-height:1.6; margin-top:6px; }
+      .proof-method-note strong { color:var(--blue-700); font-size:13px; }
+      .proof-cell { padding:24px 20px; font-size:15px; }
+      .proof-th    { padding:18px 20px; font-size:13px; }
+      .check,.cross { font-size:26px; margin-bottom:8px; }
+      .stat-callout { margin-top:16px; }
+      .stat-callout .big-num { font-size:40px; font-weight:900; letter-spacing:-1.5px; }
+      .stat-callout .big-lbl { font-size:13px; opacity:.7; }
+
+      /* BENEFITS */
+      .benefits-section { padding:100px 80px; }
+      .benefits-layout { display:grid; grid-template-columns:360px 1fr; gap:80px; align-items:start; }
+      .benefits-grid { grid-template-columns:repeat(3,1fr); gap:16px; margin-top:0; }
+      .benefit-card  { padding:22px 18px; border-radius:16px; }
+      .benefit-icon  { width:44px;height:44px; border-radius:12px; font-size:22px; }
+      .benefit-text  { font-size:14px; }
+
+      /* EXPERT QUOTE */
+      .expert-section { padding:100px 80px; }
+      .expert-layout { display:grid; grid-template-columns:320px 1fr; gap:80px; align-items:start; }
+      .expert-left { padding-top:28px; }
+      .quote-card  { margin-top:0; padding:40px; border-radius:28px; }
+      .quote-mark  { font-size:100px; }
+      .quote-text  { font-size:16px; }
+      .quote-name  { font-size:16px; }
+      .quote-avatar { width:56px;height:56px; font-size:22px; }
+
+      /* CTA */
+      .cta-section { padding:120px 80px; }
+      .cta-title { font-size:60px; letter-spacing:-2px; line-height:1.05; margin-bottom:20px; }
+      .cta-sub   { font-size:18px; max-width:600px; margin:0 auto 48px; }
+      .cta-buttons { flex-direction:row; justify-content:center; gap:16px; }
+      .cta-btn { width:auto; padding:20px 40px; font-size:17px; border-radius:32px; }
+      .btn-secondary.cta-sec { padding:20px 32px; font-size:16px; }
+      .cta-guarantee { font-size:14px; }
+
+      /* FOOTER */
+      .footer-inner {
+        display:flex; align-items:center; justify-content:space-between; padding:0 80px;
+      }
+      footer { padding:28px 0; }
+      .footer-logo { font-size:16px; }
+      .footer-copy { margin-top:0; }
+    }
+
+    /* ═══════════════════════════════════
+       EXTRA LARGE ≥ 1280px tweaks
+    ═══════════════════════════════════ */
+    @media (min-width: 1280px) {
+      .hero h1 { font-size:80px; }
+      .section-title { font-size:52px; }
+      .compare-section .section-title,
+      .proof-section .section-title,
+      .expert-section .section-title { font-size:48px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-inner">
+      <div class="nav-logo">Sara's <span>Probiotics</span></div>
+      <div class="nav-links">
+        <a href="#">Home</a>
+        <a href="#">Science</a>
+        <a href="#">Ingredients</a>
+        <a href="#">Reviews</a>
+      </div>
+      <button class="nav-cta">Shop Now</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-blob hero-blob-1"></div>
+    <div class="hero-blob hero-blob-2"></div>
+    <div class="particle p1"></div><div class="particle p2"></div>
+    <div class="particle p3"></div><div class="particle p4"></div><div class="particle p5"></div>
+
+    <div class="inner">
+      <div class="hero-content">
+        <div class="hero-eyebrow">Spore-Forming Technology</div>
+        <h1>Most probiotics <em>die</em> before they get to work.</h1>
+        <p class="hero-sub">Ours are built to survive — from baking to stomach acid — and activate exactly where your dog needs them.</p>
+        <div class="hero-buttons">
+          <button class="btn-primary">Try Sara's Today</button>
+          <button class="btn-secondary">See the Science</button>
+        </div>
+      </div>
+
+      <!-- desktop spore illustration -->
+      <div class="hero-visual">
+        <div class="spore-ring"></div>
+        <div class="spore-ring"></div>
+        <div class="spore-ring"></div>
+        <div class="spore-ring"></div>
+        <div class="spore-ring"></div>
+        <div class="spore-core"></div>
+        <span class="spore-label top">Dormant · Protected</span>
+        <span class="spore-label bottom">Activates in the gut</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS BAR -->
+  <div class="stats-bar">
+    <div class="stat-item">
+      <div class="stat-number" data-target="100" data-suffix="%">0%</div>
+      <div class="stat-label">Sara's survival through heat & baking</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number" data-target="0" data-suffix="%">0%</div>
+      <div class="stat-label">Competitor survival under same test</div>
+    </div>
+    <div class="stat-item stat-desktop-only">
+      <div class="stat-number">2</div>
+      <div class="stat-label">Spore-forming Bacillus strains</div>
+    </div>
+    <div class="stat-item stat-desktop-only">
+      <div class="stat-number">5<span>B</span></div>
+      <div class="stat-label">CFU per 10g serving</div>
+    </div>
+  </div>
+
+  <!-- COMPARISON -->
+  <section class="compare-section">
+    <div class="inner">
+      <div class="compare-layout">
+        <div class="compare-left">
+          <div class="section-label reveal">Why it matters</div>
+          <h2 class="section-title reveal delay-1">Not all probiotics <em>survive</em> the journey</h2>
+          <p class="compare-body reveal delay-2">
+            Sara's Daily Probiotic Chews are powered by <strong>spore-forming probiotics</strong> — naturally protected strains designed to survive heat, storage, and stomach acid. They reach your dog's small intestine intact, then <strong>activate where it matters.</strong>
+          </p>
+          <!-- desktop feature pills -->
+          <div class="compare-pills reveal delay-3">
+            <div class="compare-pill">
+              <span class="compare-pill-title">🔥 Heat resistant</span>
+              <span class="compare-pill-sub">Survives baking & production</span>
+            </div>
+            <div class="compare-pill">
+              <span class="compare-pill-title">🛡️ Acid resistant</span>
+              <span class="compare-pill-sub">Survives harsh stomach acid</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="compare-right">
+          <div class="compare-cards">
+            <div class="compare-card other reveal-left delay-2">
+              <span class="compare-tag">Other Probiotics</span>
+              <div class="probiotic-icon">
+                <svg class="probiotic-svg" viewBox="0 0 56 56" fill="none">
+                  <ellipse cx="28" cy="28" rx="18" ry="14" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
+                  <ellipse cx="28" cy="28" rx="11" ry="8" fill="rgba(255,255,255,0.08)"/>
+                  <line x1="14" y1="12" x2="42" y2="44" stroke="rgba(255,100,100,0.5)" stroke-width="2.5" stroke-linecap="round"/>
+                  <line x1="42" y1="12" x2="14" y2="44" stroke="rgba(255,100,100,0.5)" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="compare-card-title">Active but fragile</div>
+              <div class="compare-card-desc">Die before reaching the gut</div>
+            </div>
+            <div class="compare-card ours reveal-right delay-2">
+              <span class="compare-tag">Sara's Probiotics</span>
+              <div class="probiotic-icon">
+                <svg class="probiotic-svg" viewBox="0 0 56 56" fill="none">
+                  <ellipse cx="28" cy="28" rx="22" ry="16" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
+                  <ellipse cx="28" cy="28" rx="14" ry="10" fill="rgba(255,255,255,0.2)" stroke="rgba(255,255,255,0.35)" stroke-width="1.5"/>
+                  <ellipse cx="28" cy="28" rx="7" ry="5" fill="rgba(255,255,255,0.4)"/>
+                  <circle cx="28" cy="28" r="2.5" fill="white"/>
+                </svg>
+              </div>
+              <div class="compare-card-title">Armoured &amp; dormant</div>
+              <div class="compare-card-desc">Protected until they reach the gut</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JOURNEY -->
+  <section class="journey-section">
+    <div class="inner">
+      <div class="section-label reveal">How it works</div>
+      <h2 class="section-title reveal delay-1">A probiotic only works if it <em>survives</em> the journey</h2>
+      <div class="journey-steps">
+        <div class="journey-step reveal delay-1">
+          <div class="step-dot">1</div>
+          <div class="step-body">
+            <div class="step-title"><span class="step-emoji">🔥</span>Survive Baking &amp; Storage</div>
+            <div class="step-desc">Probiotics shut down and armour up into a dormant spore state, surviving the manufacturing process intact.</div>
+          </div>
+        </div>
+        <div class="journey-step reveal delay-2">
+          <div class="step-dot">2</div>
+          <div class="step-body">
+            <div class="step-title"><span class="step-emoji">⚗️</span>Pass Through Stomach Acid</div>
+            <div class="step-desc">The spore shell keeps them fully protected through the harsh acidic stomach environment where most probiotics perish.</div>
+          </div>
+        </div>
+        <div class="journey-step reveal delay-3">
+          <div class="step-dot">3</div>
+          <div class="step-body">
+            <div class="step-title"><span class="step-emoji">✨</span>Activate in the Small Intestine</div>
+            <div class="step-desc">The shell opens when the right pH, bile salts, and nutrients are detected — precisely where absorption happens.</div>
+          </div>
+        </div>
+        <div class="journey-step reveal delay-4">
+          <div class="step-dot">4</div>
+          <div class="step-body">
+            <div class="step-title"><span class="step-emoji">💪</span>Get to Work</div>
+            <div class="step-desc">Activated probiotics support digestion, restore gut balance, and strengthen your dog's everyday immunity.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- PROOF -->
+  <section class="proof-section">
+    <div class="inner">
+      <div class="proof-layout">
+        <div class="proof-left">
+          <div class="section-label reveal">The Science</div>
+          <h2 class="section-title reveal delay-1">We tested survival. Our probiotics <em>stayed strong.</em></h2>
+          <p class="section-body reveal delay-2">Compared against India's top-selling probiotic chews, Sara's spore-forming probiotics showed superior resilience under high heat.</p>
+          <div class="proof-method-note reveal delay-3">
+            <strong>🔬 Heat-shock test method</strong>
+            <p>Standard microbiology heat-shock protocol applied to all samples under identical controlled conditions.</p>
+          </div>
+        </div>
+        <div class="proof-right reveal delay-2">
+          <div class="proof-table">
+            <div class="proof-table-header">
+              <div class="proof-th">
+                Sara's Daily Probiotic Chews
+                <div class="pill">Winner ✓</div>
+              </div>
+              <div class="proof-th">Other Probiotic Chews</div>
+            </div>
+            <div class="proof-row">
+              <div class="proof-cell win">
+                <span class="check">✓</span>
+                Bacillus coagulans &amp; Bacillus subtilis survived baking and heat shock
+                <div class="stat-callout">
+                  <div class="big-num" style="font-size:40px;font-weight:900;color:var(--blue-500);letter-spacing:-1.5px;margin-top:12px;">100%</div>
+                  <div class="big-lbl" style="font-size:13px;color:var(--blue-600);opacity:.8;">survived heat shock</div>
+                </div>
+              </div>
+              <div class="proof-cell lose">
+                <span class="cross">✕</span>
+                12 probiotic strains claimed. None survived heat shock.
+                <div class="stat-callout">
+                  <div class="big-num" style="font-size:40px;font-weight:900;color:#cbd5e1;letter-spacing:-1.5px;margin-top:12px;">0%</div>
+                  <div class="big-lbl" style="font-size:13px;color:#94a3b8;">survived heat shock</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BENEFITS -->
+  <section class="benefits-section">
+    <div class="inner">
+      <div class="benefits-layout">
+        <div class="benefits-left">
+          <div class="section-label reveal">Real results</div>
+          <h2 class="section-title reveal delay-1">When probiotics <em>actually survive</em>, you see the difference</h2>
+          <p class="benefits-intro reveal delay-2">With daily feeding, pet parents commonly notice:</p>
+        </div>
+        <div class="benefits-grid">
+          <div class="benefit-card reveal-pop delay-1"><div class="benefit-icon">💩</div><div class="benefit-text">Firmer, more regular stools</div></div>
+          <div class="benefit-card reveal-pop delay-2"><div class="benefit-icon">🌿</div><div class="benefit-text">Reduced gut-linked itching</div></div>
+          <div class="benefit-card reveal-pop delay-3"><div class="benefit-icon">🛡️</div><div class="benefit-text">Stronger everyday immunity</div></div>
+          <div class="benefit-card reveal-pop delay-4"><div class="benefit-icon">💨</div><div class="benefit-text">Reduced gas &amp; bloating</div></div>
+          <div class="benefit-card reveal-pop delay-5"><div class="benefit-icon">⚡</div><div class="benefit-text">Better nutrient absorption</div></div>
+          <div class="benefit-card reveal-pop delay-6"><div class="benefit-icon">🐾</div><div class="benefit-text">Happy, healthier dog</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERT -->
+  <section class="expert-section">
+    <div class="inner">
+      <div class="expert-layout">
+        <div class="expert-left">
+          <div class="section-label reveal">Expert Perspective</div>
+          <h2 class="section-title reveal delay-1">Chosen by a <em>scientist</em>, for a reason</h2>
+          <div class="quote-attribution" style="margin-top:32px;" class="reveal delay-2">
+            <div class="quote-avatar">L</div>
+            <div>
+              <div class="quote-name">Latha V Anand, PhD</div>
+              <div class="quote-title">Chief Scientific Officer</div>
+            </div>
+          </div>
+        </div>
+        <div class="quote-card reveal delay-2">
+          <span class="quote-mark">"</span>
+          <p class="quote-text">Most probiotic supplements list impressive CFU counts. But when you test survival through heat, storage, and stomach acid, the numbers tell a different story. For Sara's, we specifically chose spore-forming Bacillus strains because they're built to make it through — not just listed on a label. The shell isn't a coating we add. It's something these bacteria form naturally. That's what makes the difference between a probiotic that reaches the gut and one that doesn't.</p>
+          <!-- attribution shown on mobile only; desktop version is in expert-left -->
+          <div class="quote-attribution" id="mobile-attr">
+            <div class="quote-avatar">L</div>
+            <div>
+              <div class="quote-name">Latha V Anand, PhD</div>
+              <div class="quote-title">Chief Scientific Officer</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="inner" style="position:relative;">
+      <div class="section-label reveal">Start Today</div>
+      <h2 class="cta-title reveal delay-1">Give your dog probiotics that <em>actually work</em></h2>
+      <p class="cta-sub reveal delay-2">Sara's Daily Probiotic Chews — spore-forming, science-backed, and built to survive every step of the journey.</p>
+      <div class="cta-buttons reveal delay-3">
+        <button class="cta-btn">Shop Sara's Probiotic Chews →</button>
+        <button class="btn-secondary cta-sec" style="border-color:rgba(255,255,255,.35);color:var(--white);border-radius:28px;padding:16px 24px;font-size:14px;cursor:pointer;background:transparent;font-weight:500;">Learn More About the Science</button>
+      </div>
+      <p class="cta-guarantee reveal delay-4">30-day satisfaction guarantee &nbsp;·&nbsp; Free shipping over ₹499</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">Sara's <span>Daily Probiotic Chews</span></div>
+      <p class="footer-copy">© 2025 Sara's. All rights reserved. &nbsp;·&nbsp; Crafted with care for your dog's gut health.</p>
+    </div>
+  </footer>
+
+  <style>
+    /* hide extra stats on mobile */
+    .stat-desktop-only { display:none; }
+    @media(min-width:1024px){ .stat-desktop-only{display:block;} }
+    /* hide desktop expert attribution on mobile */
+    .expert-left .quote-attribution { display:none; }
+    @media(min-width:1024px){
+      .expert-left .quote-attribution { display:flex; }
+      #mobile-attr { display:none; }
+    }
+    /* proof method note hidden on mobile */
+    .proof-method-note { display:none; }
+    @media(min-width:1024px){ .proof-method-note { display:block; } }
+    /* compare pills hidden on mobile */
+    .compare-pills { display:none; }
+    @media(min-width:1024px){ .compare-pills { display:flex; } }
+  </style>
+
+  <script>
+    /* ── SCROLL REVEAL ── */
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); observer.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal,.reveal-left,.reveal-right,.reveal-pop').forEach(el => observer.observe(el));
+
+    /* ── JOURNEY LINE REVEAL ── */
+    const lineObs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('line-visible'); lineObs.unobserve(e.target); } });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('.journey-step').forEach(s => lineObs.observe(s));
+
+    /* ── COUNT-UP ── */
+    const statsObs = new IntersectionObserver(entries => {
+      if(!entries[0].isIntersecting) return;
+      document.querySelectorAll('.stat-number[data-target]').forEach(el => {
+        const target = parseInt(el.dataset.target), suffix = el.dataset.suffix || '';
+        if(target === 0){ el.textContent = '0' + suffix; return; }
+        const start = performance.now();
+        (function step(now){
+          const p = Math.min((now-start)/1800, 1);
+          el.textContent = Math.round((1-Math.pow(1-p,3))*target) + suffix;
+          if(p < 1) requestAnimationFrame(step);
+        })(start);
+      });
+      statsObs.disconnect();
+    }, { threshold: 0.5 });
+    statsObs.observe(document.querySelector('.stats-bar'));
+
+    /* ── CHECK MARK POP ── */
+    const checkObs = new IntersectionObserver(entries => {
+      if(entries[0].isIntersecting){ setTimeout(()=>{ document.querySelector('.check').classList.add('animated'); },400); checkObs.disconnect(); }
+    }, { threshold: 0.5 });
+    checkObs.observe(document.querySelector('.proof-section'));
+
+    /* ── BUTTON RIPPLE ── */
+    document.querySelectorAll('.btn-primary,.cta-btn,.nav-cta').forEach(btn => {
+      btn.addEventListener('click', e => {
+        const r = document.createElement('span');
+        const rect = btn.getBoundingClientRect(), size = Math.max(rect.width, rect.height);
+        r.style.cssText = `position:absolute;border-radius:50%;background:rgba(255,255,255,.35);width:${size}px;height:${size}px;left:${e.clientX-rect.left-size/2}px;top:${e.clientY-rect.top-size/2}px;animation:rippleAnim .6s ease-out forwards;pointer-events:none;`;
+        btn.style.position='relative'; btn.style.overflow='hidden';
+        btn.appendChild(r); setTimeout(()=>r.remove(), 600);
+      });
+    });
+  </script>
+</body>
+</html>
